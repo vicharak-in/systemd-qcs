@@ -2,6 +2,18 @@
 
 System and Service Manager
 
+***************************
+Systemd-Vicharak is a fork of [systemd](https://github.com/systemd/systemd) that adds support for
+applying devicetree overlays dynamically at boot through **systemd-boot**.
+
+## Features
+
+- `devicetree-overlay` entries in Boot Loader Specification Type #1 `.conf` files
+- Overlays are applied to the base DTB before the kernel is started
+- Targeted at Qualcomm QCS boards (tested on: QCS6490, Vicharak Axon Mini) and other UEFI running devices that use systemd
+  
+***************************
+
 [![OBS Packages Status](https://build.opensuse.org/projects/system:systemd/packages/systemd/badge.svg?type=default)](https://build.opensuse.org/project/show/system:systemd)<br/>
 [![Semaphore CI 2.0 Build Status](https://the-real-systemd.semaphoreci.com/badges/systemd/branches/main.svg?style=shields)](https://the-real-systemd.semaphoreci.com/projects/systemd)<br/>
 [![Coverity Scan Status](https://scan.coverity.com/projects/350/badge.svg)](https://scan.coverity.com/projects/systemd)<br/>
