@@ -1509,12 +1509,33 @@ static void boot_entry_add_type1(
                         entry->devicetree = xstr8_to_path(value);
 
                 } else if (streq8(key, "devicetree-overlay")) {
-                        entry->devicetree_overlay = xrealloc(
-                                entry->devicetree_overlay,
-                                n_dt_overlay == 0 ? 0 : (n_dt_overlay + 1) * sizeof(uint16_t *),
-                                (n_dt_overlay + 2) * sizeof(uint16_t *));
-                        entry->devicetree_overlay[n_dt_overlay++] = xstr8_to_path(value);
-                        entry->devicetree_overlay[n_dt_overlay] = NULL;
+                /* The Boot Loader expects the overlays  as a space-separated list of
+                         * overlays, which are applied in the order they are listed. */
+                        for (char *p = value; *p != '\0';) {
+                                while (*p == ' ' || *p == '\t')
+                                        p++;
+                                if (*p == '\0')
+                                        break;
+
+                                char *e = p;
+                                while (*e != '\0' && *e != ' ' && *e != '\t')
+                                        e++;
+
+                                char *next = *e != '\0' ? e + 1 : NULL;
+                                *e = '\0';
+
+                                entry->devicetree_overlay = xrealloc(
+                                                entry->devicetree_overlay,
+                                                n_dt_overlay == 0 ? 0 : (n_dt_overlay + 1) * sizeof(uint16_t *),
+                                                (n_dt_overlay + 2) * sizeof(uint16_t *));
+                                entry->devicetree_overlay[n_dt_overlay++] = xstr8_to_path(p);
+                                entry->devicetree_overlay[n_dt_overlay] = NULL;
+
+                                if (!next)
+                                        break;
+
+                                p = next;
+                        }
 
                 } else if (streq8(key, "initrd")) {
                         entry->initrd = xrealloc(
